@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --bg:         #1a1714;
+  --bg-card:    #221f1c;
+  --bg-raised:  #2a2622;
+  --border:     rgba(255,255,255,0.07);
+  --border-md:  rgba(255,255,255,0.11);
+  --text-1:     #f5f0eb;
+  --text-2:     #b5ada5;
+  --text-3:     #7a7068;
+  --brand:      #ff8012;
+  --brand-dim:  rgba(255,128,18,0.15);
+  --brand-glow: rgba(255,128,18,0.3);
+  --success:    #22c55e;
+  --danger:     #ef4444;
+  --warning:    #f59e0b;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,128,18,0.06) 0%, transparent 60%);
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; }
+
+  ::selection {
+    background: rgba(255,128,18,0.3);
+    color: #fff;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+}
+
+/* ── Components ────────────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-medium
+           rounded-xl transition-all duration-200 active:scale-[0.97]
+           disabled:opacity-40 disabled:pointer-events-none select-none;
+  }
+  .btn-sm  { @apply btn text-sm px-3.5 py-2; }
+  .btn-md  { @apply btn text-sm px-5 py-2.5; }
+  .btn-lg  { @apply btn text-base px-7 py-3; }
+
+  .btn-brand {
+    @apply bg-brand-500 hover:bg-brand-400 text-white shadow-glow-sm
+           hover:shadow-glow-brand;
+  }
+  .btn-surface {
+    @apply bg-[var(--bg-raised)] hover:bg-[rgba(255,255,255,0.08)]
+           text-[var(--text-1)] border border-[var(--border-md)];
+  }
+  .btn-ghost {
+    @apply text-[var(--text-2)] hover:text-[var(--text-1)]
+           hover:bg-[rgba(255,255,255,0.05)];
+  }
+  .btn-danger {
+    @apply bg-danger-500/10 hover:bg-danger-500/20
+           text-danger-400 border border-danger-500/25;
+  }
+
+  /* Card */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    @apply rounded-2xl overflow-hidden shadow-inner-glow;
+  }
+  .card-raised {
+    background: var(--bg-raised);
+    border: 1px solid var(--border-md);
+    @apply rounded-2xl overflow-hidden;
+  }
+
+  /* Input */
+  .field {
+    @apply relative;
+  }
+  .field-input {
+    background: var(--bg-raised);
+    border: 1px solid var(--border-md);
+    color: var(--text-1);
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none
+           transition-all duration-200 placeholder-[var(--text-3)]
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20;
+  }
+  .field-label {
+    @apply block text-xs font-medium text-[var(--text-2)] mb-1.5 tracking-wide uppercase;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full
+           text-2xs font-semibold tracking-wide uppercase;
+  }
+  .badge-lost    { @apply badge bg-danger-500/12 text-danger-400 border border-danger-500/25; }
+  .badge-found   { @apply badge bg-success-500/12 text-success-400 border border-success-500/25; }
+  .badge-open    { @apply badge bg-info-500/12 text-info-400 border border-info-500/25; }
+  .badge-claimed { @apply badge bg-warning-500/12 text-warning-400 border border-warning-500/25; }
+  .badge-resolved{ @apply badge bg-surface-600/30 text-[var(--text-3)] border border-[var(--border)]; }
+  .badge-pending { @apply badge bg-warning-500/12 text-warning-400 border border-warning-500/25; }
+  .badge-approved{ @apply badge bg-success-500/12 text-success-400 border border-success-500/25; }
+  .badge-rejected{ @apply badge bg-danger-500/12 text-danger-400 border border-danger-500/25; }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 25%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.04) 75%
+    );
+    background-size: 400px 100%;
+    @apply rounded-lg animate-shimmer;
+  }
+
+  /* Section */
+  .page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10; }
+  .page-sm { @apply max-w-3xl mx-auto px-4 sm:px-6 py-10; }
+
+  /* Divider */
+  .divider {
+    @apply w-full h-px bg-[var(--border)] my-6;
+  }
+
+  /* Nav link */
+  .nav-item {
+    @apply relative flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium
+           text-[var(--text-2)] hover:text-[var(--text-1)]
+           hover:bg-[rgba(255,255,255,0.05)] transition-all duration-150;
+  }
+  .nav-item-active {
+    @apply text-brand-400 bg-brand-500/10 hover:bg-brand-500/15;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-5 flex flex-col gap-1;
+  }
+
+  /* Tag pill */
+  .pill {
+    @apply px-3 py-1 rounded-full text-xs font-medium border
+           border-[var(--border-md)] text-[var(--text-2)]
+           hover:border-brand-500/50 hover:text-brand-400
+           transition-all duration-150 cursor-pointer;
+  }
+  .pill-active {
+    @apply bg-brand-500 border-brand-500 text-white;
+  }
+
+  /* Toast override */
+  .toast-base {
+    @apply card-raised px-4 py-3 text-sm text-[var(--text-1)] flex items-center gap-3 min-w-[240px];
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-2xs { font-size: 0.625rem; line-height: 1rem; }
+  .bg-success-500\/12 { background-color: rgba(34,197,94,0.12); }
+  .bg-danger-500\/12  { background-color: rgba(239,68,68,0.12); }
+  .bg-warning-500\/12 { background-color: rgba(245,158,11,0.12); }
+  .bg-info-500\/12    { background-color: rgba(59,130,246,0.12); }
+}
+
+/* ── Leaflet dark skin ─────────────────────────────────── */
+.leaflet-container {
+  background: var(--bg-raised) !important;
+  border-radius: 1rem;
+  font-family: 'Outfit', sans-serif !important;
+}
+.leaflet-tile { filter: brightness(0.65) saturate(0.6) hue-rotate(5deg); }
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--text-1) !important;
+  border-color: var(--border-md) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--bg-raised) !important;
+  color: var(--text-1) !important;
+  border: 1px solid var(--border-md);
+  border-radius: 0.75rem !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+.leaflet-popup-tip { background: var(--bg-raised) !important; }
